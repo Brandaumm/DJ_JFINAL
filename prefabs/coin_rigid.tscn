@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ft3df0cxv65v"]
+
+[ext_resource type="Script" uid="uid://cnjr88qa8p44n" path="res://scripts/coin_rigid.gd" id="1_064g6"]
+[ext_resource type="PackedScene" uid="uid://o5370qmxuhox" path="res://prefabs/coin.tscn" id="1_lddll"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p227x"]
+radius = 9.0
+
+[node name="coin_rigid" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_064g6")
+
+[node name="coin" parent="." instance=ExtResource("1_lddll")]
+
+[node name="collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p227x")
+
+[connection signal="tree_exited" from="coin" to="." method="_on_coin_tree_exited"]

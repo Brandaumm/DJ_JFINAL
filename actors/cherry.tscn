@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3 uid="uid://74u0allrob2u"]
+
+[ext_resource type="Script" uid="uid://dgqv7xe1dsbus" path="res://scripts/cherry.gd" id="1_fkmo6"]
+[ext_resource type="Texture2D" uid="uid://gs7f8fybod4x" path="res://assets/Sprite Pack 2/7 - Rocket Cherry/Hopping (16 x 32).png" id="1_xd58v"]
+[ext_resource type="Texture2D" uid="uid://c4hm7mlbo1e4e" path="res://assets/Sprite Pack 2/7 - Rocket Cherry/Hurt (16 x 32).png" id="2_wrwfl"]
+[ext_resource type="PackedScene" uid="uid://bc4a414qdo3c0" path="res://prefabs/hitbox.tscn" id="3_wrwfl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkmo6"]
+size = Vector2(10.5, 10.75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulpfw"]
+atlas = ExtResource("1_xd58v")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8su2q"]
+atlas = ExtResource("1_xd58v")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aql8g"]
+atlas = ExtResource("2_wrwfl")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edrd7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulpfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8su2q")
+}],
+"loop": true,
+"name": &"hopping",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aql8g")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulpfw"]
+size = Vector2(8, 7)
+
+[node name="cherry" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_fkmo6")
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_fkmo6")
+
+[node name="anim" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_edrd7")
+animation = &"hopping"
+autoplay = "hopping"
+
+[node name="hitbox" parent="." instance=ExtResource("3_wrwfl")]
+
+[node name="collision" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_ulpfw")

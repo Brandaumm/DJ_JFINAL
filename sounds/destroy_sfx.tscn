@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqvapfn6lgu5l"]
+
+[ext_resource type="AudioStream" uid="uid://bck6aiwywdo6w" path="res://sounds/678861__al-whit__box-falling.wav" id="1_ineh5"]
+
+[node name="destroy_sfx" type="AudioStreamPlayer"]
+stream = ExtResource("1_ineh5")

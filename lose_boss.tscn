@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://b2gj1mjnnisg4"]
+
+[ext_resource type="Texture2D" uid="uid://cec208u5ojwf2" path="res://assets/Sprite Pack 2/8 - Comrade Cheese Puff/Running_Away (16 x 16).png" id="1_qkp1j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5wfb"]
+atlas = ExtResource("1_qkp1j")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgj5h"]
+atlas = ExtResource("1_qkp1j")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_or31g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5wfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgj5h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_cp6ej"]
+resource_name = "run_away"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.21, 0.35, 0.5, 0.62, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -8), Vector2(0, -17), Vector2(1, -8), Vector2(27, -8), Vector2(47, -19), Vector2(69, -8), Vector2(225, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1367j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0djxc"]
+_data = {
+&"RESET": SubResource("Animation_1367j"),
+&"run_away": SubResource("Animation_cp6ej")
+}
+
+[node name="lose_boss" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_or31g")
+autoplay = "default"
+frame_progress = 0.5243325
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0djxc")
+}
